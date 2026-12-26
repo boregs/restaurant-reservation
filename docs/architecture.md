@@ -39,8 +39,8 @@ flowchart LR
 |---|---|---|
 | Customer site | Restaurant page, floor plan, booking form, management link pages, booking history. | Planned |
 | Admin panel | Day view, booking list, floor plan editor, settings, staff, audit log. | Planned |
-| Backend API | All business rules, REST API, scheduled jobs, event publishing and the notification consumer. One deployable (modular monolith). | Planned |
-| PostgreSQL | Source of truth; enforces no double booking with an exclusion constraint. | Planned |
+| Backend API | All business rules, REST API, scheduled jobs, event publishing and the notification consumer. One deployable (modular monolith). | In progress |
+| PostgreSQL | Source of truth; enforces no double booking with an exclusion constraint. | In progress |
 | Kafka | Carries domain events. The first consumer is the notification module; later consumers (analytics, integrations) can subscribe without changing the booking code. | Planned |
 | Email provider | Delivers emails (SMTP). Mailpit in local development. | Planned |
 
@@ -51,7 +51,7 @@ The backend is a single Spring Boot application split into modules with clear bo
 Target package layout, organised by feature (each module has its own `controller`, `service`, `repository`, `model` and `dto` sub-packages):
 
 ```
-br.com.rafael.restaurant_booking
+com.bookingtable.api
 ├── restaurant     restaurants, settings, opening hours, closures
 ├── floorplan      dining areas, tables, table combinations
 ├── availability   slot and table availability calculation (read-only)
@@ -64,6 +64,8 @@ br.com.rafael.restaurant_booking
 ├── platform       restaurant onboarding (platform admin)
 └── shared         errors, outbox, clock, security helpers, config
 ```
+
+> **Planned:** the code has only the application class (`ApiApplication`) in the base package. Each module package is created when its module is implemented.
 
 Rules between modules:
 - Controllers only call services of their own module.
@@ -251,7 +253,7 @@ Decision and alternatives: [ADR-0004](adr/0004-jwt-authentication.md).
 
 ## Local development environment
 
-**Planned.** Target `backend/compose.yaml` services (pinned image versions, not `latest`):
+**In progress.** `api/compose.yaml` has only the `postgres` service so far, still on `postgres:latest`. Target services (pinned image versions, not `latest`):
 
 | Service | Purpose | Port |
 |---|---|---|
@@ -259,7 +261,7 @@ Decision and alternatives: [ADR-0004](adr/0004-jwt-authentication.md).
 | `kafka` | Single broker in KRaft mode (no ZooKeeper) | 9092 |
 | `mailpit` | Catches outgoing emails; web UI to read them | 1025 (SMTP), 8025 (UI) |
 
-Flyway applies the migrations in `backend/src/main/resources/db/migration` on startup.
+Flyway applies the migrations in `api/src/main/resources/db/migration` on startup.
 
 ## Testing strategy
 

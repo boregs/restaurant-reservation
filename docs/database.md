@@ -2,7 +2,7 @@
 
 Target PostgreSQL schema for the platform. It implements the rules in [business-rules.md](business-rules.md); rule IDs are cited where the schema enforces them.
 
-> **Status:** Planned (target design). No migrations exist yet; the backend is being rebuilt from scratch.
+> **Status:** In progress. A first draft of this schema is in [`database/2026/24-12/schema-first-draft.sql`](../database/2026/24-12/schema-first-draft.sql). There are no Flyway migrations or JPA entities yet. See [Current state vs. target](#current-state-vs-target).
 
 ## Contents
 
@@ -18,6 +18,7 @@ Target PostgreSQL schema for the platform. It implements the rules in [business-
 - [Tenant consistency](#tenant-consistency)
 - [Indexes](#indexes)
 - [Migrations](#migrations)
+- [Current state vs. target](#current-state-vs-target)
 
 ## Conventions
 
@@ -239,7 +240,14 @@ The tables a booking occupies, with the period they are blocked. This is where d
 | `blocks_table` | `BOOLEAN` | No | `TRUE` for `PENDING_VERIFICATION`, `BOOKED`, `CONFIRMED`, `COMPLETED` |
 | | | | `PRIMARY KEY (booking_id, table_id)`; exclusion constraint below |
 
-`period` and `blocks_table` are copied from `bookings` by a trigger on `bookings` (`AFTER INSERT OR UPDATE OF starts_at, blocked_until, status`), so they cannot drift from the booking.
+`period` and `blocks_table` are copied from `bookings` by two triggers, so the application never sets them:
+
+| Trigger | Fires | Action |
+|---|---|---|
+| `trg_booking_tables_fill_period` | `BEFORE INSERT` on `booking_tables` | Fills the new row from its booking. Locks the booking row (`FOR SHARE`) so that no other transaction can change it until this one ends. |
+| `trg_bookings_sync_tables` | `AFTER UPDATE OF starts_at, blocked_until, status` on `bookings` | Copies the change to the booking's existing rows. |
+
+A trigger on booking insert would not work: the booking is inserted before its `booking_tables` rows exist.
 
 #### `booking_access_tokens`
 
@@ -441,8 +449,17 @@ Beyond those created by primary keys and unique constraints:
 
 ## Migrations
 
-- Flyway runs on application startup from `backend/src/main/resources/db/migration`.
+- Flyway runs on application startup from `api/src/main/resources/db/migration`.
 - File names: `V<number>__<description>.sql`, e.g. `V1__create_extensions.sql`, `V2__create_restaurants.sql`. Applied migrations are never edited; changes go in a new file.
 - Migrations do **not** create or drop the database or connect with `\c`. The database and its owner are created by the environment (Docker Compose, managed service).
 - No `LC_COLLATE`/`LC_CTYPE` tied to an OS locale: the default (or an ICU collation such as `und-x-icu`) works on any server image.
 - JPA runs with `spring.jpa.hibernate.ddl-auto=validate`, so entities must match the migrations exactly; the persistence tests catch mismatches.
+
+## Current state vs. target
+
+| Current | Target |
+|---|---|
+| The schema exists only as a draft script that nothing runs | Versioned `V<n>__*.sql` files in `api/src/main/resources/db/migration` |
+| No JPA entities | Entities that match the migrations |
+| `spring.jpa.hibernate.ddl-auto` not set | `validate` |
+| `postgres:latest` in `compose.yaml` and in the tests | Pinned version, 16 or later |

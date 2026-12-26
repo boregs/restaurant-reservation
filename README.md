@@ -32,8 +32,8 @@ All features below are **Planned**.
 
 | Layer | Technology | Status |
 |---|---|---|
-| Backend | Java 21, Spring Boot 4 (Web MVC, Data JPA, Validation, Security) | Planned |
-| Database | PostgreSQL, migrations with Flyway | Planned |
+| Backend | Java 21, Spring Boot 4 (Web MVC, Data JPA, Validation, Security) | In progress |
+| Database | PostgreSQL, migrations with Flyway | In progress |
 | Messaging | Apache Kafka (domain events and email notifications) | Planned |
 | Authentication | Spring Security with JWT | Planned |
 | API docs | OpenAPI via springdoc (`/swagger-ui.html`) | Planned |
@@ -54,13 +54,55 @@ The reasons behind the main choices are recorded in [Architecture Decision Recor
 │   ├── database.md           <- target PostgreSQL schema
 │   ├── glossary.md           <- domain terms (EN ↔ PT)
 │   └── adr/                  <- architecture decision records
+├── api/                      <- Spring Boot application
+│   ├── build.gradle
+│   ├── compose.yaml
+│   ├── .env.example          <- template for the local .env file
+│   └── src/
+└── database/                 <- database schemas, track record of SQL scripts
 ```
 
-The backend will be added again under `backend/` as a new Spring Boot project.
+## Getting started (backend)
 
-## Getting started
+### Requirements
+- JDK 21, with `JAVA_HOME` pointing to it (Gradle itself does not run on Java 16 or older)
+- Docker, running (for PostgreSQL and the tests; Kafka and Mailpit once they are added to `compose.yaml`)
 
-There is no runnable code yet. The previous backend was removed so the API can be rebuilt from scratch following the documented design. Setup and run instructions will be added together with the new backend.
+### Configuration
+The application reads its database connection from environment variables or from an `api/.env` file (ignored by Git). Create the file from the template:
+
+```bash
+cd api
+cp .env.example .env
+```
+
+Then fill in the values. `compose.yaml` creates the local database with the same user and password:
+
+```properties
+DB_URL=jdbc:postgresql://localhost:5432/restaurant_booking
+DB_USER=restaurant_booking
+DB_PASSWORD=change-me
+```
+
+The full list of planned variables is in [architecture.md → Configuration](docs/architecture.md#configuration).
+
+### Run
+
+Run these commands from `api/`.
+
+Start the application. Spring Boot starts the PostgreSQL container from `compose.yaml` automatically:
+
+```bash
+./gradlew bootRun
+```
+
+Run the tests. They start their own PostgreSQL and Kafka containers with Testcontainers:
+
+```bash
+./gradlew test
+```
+
+> **Note:** the application is only a skeleton so far: it has no endpoints, entities or Flyway migrations, so the database starts empty. See [database.md → Current state vs. target](docs/database.md#current-state-vs-target).
 
 ## Documentation
 
