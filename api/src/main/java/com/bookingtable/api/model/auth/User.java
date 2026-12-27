@@ -12,7 +12,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.generator.EventType;
 import org.hibernate.type.SqlTypes;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -26,9 +26,9 @@ public class User {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
-    private Date updatedAt;
+    private Instant updatedAt;
     @Generated
     @Column(updatable = false)
     private UUID uuid;
@@ -42,8 +42,8 @@ public class User {
     private boolean active;
     @JdbcTypeCode(SqlTypes.SMALLINT)
     private int failedLoginCount;
-    private Date lockedUntil;
-    private Date lastLoginAt;
+    private Instant lockedUntil;
+    private Instant lastLoginAt;
     @Version
     private int version;
 
@@ -51,8 +51,8 @@ public class User {
     }
 
     public User(long id,
-                Date createdAt,
-                Date updatedAt,
+                Instant createdAt,
+                Instant updatedAt,
                 UUID uuid,
                 String email,
                 String passwordHash,
@@ -61,8 +61,8 @@ public class User {
                 boolean platformAdmin,
                 boolean active,
                 int failedLoginCount,
-                Date lockedUntil,
-                Date lastLoginAt,
+                Instant lockedUntil,
+                Instant lastLoginAt,
                 int version) {
         this.id = id;
         this.createdAt = createdAt;
@@ -88,19 +88,19 @@ public class User {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 
@@ -168,19 +168,19 @@ public class User {
         this.failedLoginCount = failedLoginCount;
     }
 
-    public Date getLockedUntil() {
+    public Instant getLockedUntil() {
         return lockedUntil;
     }
 
-    public void setLockedUntil(Date lockedUntil) {
+    public void setLockedUntil(Instant lockedUntil) {
         this.lockedUntil = lockedUntil;
     }
 
-    public Date getLastLoginAt() {
+    public Instant getLastLoginAt() {
         return lastLoginAt;
     }
 
-    public void setLastLoginAt(Date lastLoginAt) {
+    public void setLastLoginAt(Instant lastLoginAt) {
         this.lastLoginAt = lastLoginAt;
     }
 

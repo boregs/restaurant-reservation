@@ -10,7 +10,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -24,7 +24,7 @@ public class AuditLog {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     private Long restaurantId;
     private long actorUserId;
     private String action;
@@ -37,7 +37,7 @@ public class AuditLog {
     }
 
     public AuditLog(long id,
-                    Date createdAt,
+                    Instant createdAt,
                     Long restaurantId,
                     long actorUserId,
                     String action,
@@ -62,11 +62,11 @@ public class AuditLog {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 

@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -23,9 +23,9 @@ public class Customer {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
-    private Date updatedAt;
+    private Instant updatedAt;
     @Generated
     @Column(updatable = false)
     private UUID uuid;
@@ -34,24 +34,24 @@ public class Customer {
     private String firstName;
     private String lastName;
     private String phone;
-    private Date emailVerifiedAt;
-    private Date lastBookingAt;
-    private Date anonymizedAt;
+    private Instant emailVerifiedAt;
+    private Instant lastBookingAt;
+    private Instant anonymizedAt;
 
     protected Customer() {
     }
 
     public Customer(long id,
-                    Date createdAt,
-                    Date updatedAt,
+                    Instant createdAt,
+                    Instant updatedAt,
                     UUID uuid,
                     String email,
                     String firstName,
                     String lastName,
                     String phone,
-                    Date emailVerifiedAt,
-                    Date lastBookingAt,
-                    Date anonymizedAt) {
+                    Instant emailVerifiedAt,
+                    Instant lastBookingAt,
+                    Instant anonymizedAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -73,19 +73,19 @@ public class Customer {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 
@@ -129,27 +129,27 @@ public class Customer {
         this.phone = phone;
     }
 
-    public Date getEmailVerifiedAt() {
+    public Instant getEmailVerifiedAt() {
         return emailVerifiedAt;
     }
 
-    public void setEmailVerifiedAt(Date emailVerifiedAt) {
+    public void setEmailVerifiedAt(Instant emailVerifiedAt) {
         this.emailVerifiedAt = emailVerifiedAt;
     }
 
-    public Date getLastBookingAt() {
+    public Instant getLastBookingAt() {
         return lastBookingAt;
     }
 
-    public void setLastBookingAt(Date lastBookingAt) {
+    public void setLastBookingAt(Instant lastBookingAt) {
         this.lastBookingAt = lastBookingAt;
     }
 
-    public Date getAnonymizedAt() {
+    public Instant getAnonymizedAt() {
         return anonymizedAt;
     }
 
-    public void setAnonymizedAt(Date anonymizedAt) {
+    public void setAnonymizedAt(Instant anonymizedAt) {
         this.anonymizedAt = anonymizedAt;
     }
 }

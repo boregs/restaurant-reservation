@@ -7,7 +7,7 @@ import jakarta.persistence.Version;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * Booking rules the Owner can adjust, such as duration, slot interval and lead time. One per restaurant.
@@ -18,7 +18,7 @@ public class RestaurantSettings {
     @Id
     private long restaurantId;
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
-    private Date updatedAt;
+    private Instant updatedAt;
     private int bookingDurationMinutes;
     private int slotIntervalMinutes;
     private int turnoverBufferMinutes;
@@ -38,7 +38,7 @@ public class RestaurantSettings {
     }
 
     public RestaurantSettings(long restaurantId,
-                              Date updatedAt,
+                              Instant updatedAt,
                               int bookingDurationMinutes,
                               int slotIntervalMinutes,
                               int turnoverBufferMinutes,
@@ -77,11 +77,11 @@ public class RestaurantSettings {
         this.restaurantId = restaurantId;
     }
 
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 

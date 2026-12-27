@@ -12,7 +12,7 @@ import jakarta.persistence.Version;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -26,9 +26,9 @@ public class Booking {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
-    private Date updatedAt;
+    private Instant updatedAt;
     @Generated
     @Column(updatable = false)
     private UUID uuid;
@@ -40,9 +40,9 @@ public class Booking {
     @Enumerated(EnumType.STRING)
     private BookingStatus status;
     private int partySize;
-    private Date startsAt;
-    private Date endsAt;
-    private Date blockedUntil;
+    private Instant startsAt;
+    private Instant endsAt;
+    private Instant blockedUntil;
     private String guestFirstName;
     private String guestLastName;
     @Column(columnDefinition = "citext")
@@ -50,12 +50,12 @@ public class Booking {
     private String guestPhone;
     private String notes;
     private int rescheduleCount;
-    private Date holdExpiresAt;
-    private Date verifiedAt;
-    private Date reminderSentAt;
-    private Date confirmedAt;
-    private Date checkedInAt;
-    private Date cancelledAt;
+    private Instant holdExpiresAt;
+    private Instant verifiedAt;
+    private Instant reminderSentAt;
+    private Instant confirmedAt;
+    private Instant checkedInAt;
+    private Instant cancelledAt;
     private String cancelReasonCode;
     private String cancelReasonText;
     private Long createdByUserId;
@@ -66,8 +66,8 @@ public class Booking {
     }
 
     public Booking(long id,
-                   Date createdAt,
-                   Date updatedAt,
+                   Instant createdAt,
+                   Instant updatedAt,
                    UUID uuid,
                    long restaurantId,
                    long customerId,
@@ -75,21 +75,21 @@ public class Booking {
                    BookingSource source,
                    BookingStatus status,
                    int partySize,
-                   Date startsAt,
-                   Date endsAt,
-                   Date blockedUntil,
+                   Instant startsAt,
+                   Instant endsAt,
+                   Instant blockedUntil,
                    String guestFirstName,
                    String guestLastName,
                    String guestEmail,
                    String guestPhone,
                    String notes,
                    int rescheduleCount,
-                   Date holdExpiresAt,
-                   Date verifiedAt,
-                   Date reminderSentAt,
-                   Date confirmedAt,
-                   Date checkedInAt,
-                   Date cancelledAt,
+                   Instant holdExpiresAt,
+                   Instant verifiedAt,
+                   Instant reminderSentAt,
+                   Instant confirmedAt,
+                   Instant checkedInAt,
+                   Instant cancelledAt,
                    String cancelReasonCode,
                    String cancelReasonText,
                    Long createdByUserId,
@@ -133,19 +133,19 @@ public class Booking {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 
@@ -205,27 +205,27 @@ public class Booking {
         this.partySize = partySize;
     }
 
-    public Date getStartsAt() {
+    public Instant getStartsAt() {
         return startsAt;
     }
 
-    public void setStartsAt(Date startsAt) {
+    public void setStartsAt(Instant startsAt) {
         this.startsAt = startsAt;
     }
 
-    public Date getEndsAt() {
+    public Instant getEndsAt() {
         return endsAt;
     }
 
-    public void setEndsAt(Date endsAt) {
+    public void setEndsAt(Instant endsAt) {
         this.endsAt = endsAt;
     }
 
-    public Date getBlockedUntil() {
+    public Instant getBlockedUntil() {
         return blockedUntil;
     }
 
-    public void setBlockedUntil(Date blockedUntil) {
+    public void setBlockedUntil(Instant blockedUntil) {
         this.blockedUntil = blockedUntil;
     }
 
@@ -277,51 +277,51 @@ public class Booking {
         this.rescheduleCount = rescheduleCount;
     }
 
-    public Date getHoldExpiresAt() {
+    public Instant getHoldExpiresAt() {
         return holdExpiresAt;
     }
 
-    public void setHoldExpiresAt(Date holdExpiresAt) {
+    public void setHoldExpiresAt(Instant holdExpiresAt) {
         this.holdExpiresAt = holdExpiresAt;
     }
 
-    public Date getVerifiedAt() {
+    public Instant getVerifiedAt() {
         return verifiedAt;
     }
 
-    public void setVerifiedAt(Date verifiedAt) {
+    public void setVerifiedAt(Instant verifiedAt) {
         this.verifiedAt = verifiedAt;
     }
 
-    public Date getReminderSentAt() {
+    public Instant getReminderSentAt() {
         return reminderSentAt;
     }
 
-    public void setReminderSentAt(Date reminderSentAt) {
+    public void setReminderSentAt(Instant reminderSentAt) {
         this.reminderSentAt = reminderSentAt;
     }
 
-    public Date getConfirmedAt() {
+    public Instant getConfirmedAt() {
         return confirmedAt;
     }
 
-    public void setConfirmedAt(Date confirmedAt) {
+    public void setConfirmedAt(Instant confirmedAt) {
         this.confirmedAt = confirmedAt;
     }
 
-    public Date getCheckedInAt() {
+    public Instant getCheckedInAt() {
         return checkedInAt;
     }
 
-    public void setCheckedInAt(Date checkedInAt) {
+    public void setCheckedInAt(Instant checkedInAt) {
         this.checkedInAt = checkedInAt;
     }
 
-    public Date getCancelledAt() {
+    public Instant getCancelledAt() {
         return cancelledAt;
     }
 
-    public void setCancelledAt(Date cancelledAt) {
+    public void setCancelledAt(Instant cancelledAt) {
         this.cancelledAt = cancelledAt;
     }
 

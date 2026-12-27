@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -23,9 +23,9 @@ public class DiningArea {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
-    private Date updatedAt;
+    private Instant updatedAt;
     @Generated
     @Column(updatable = false)
     private UUID uuid;
@@ -39,8 +39,8 @@ public class DiningArea {
     }
 
     public DiningArea(long id,
-                      Date createdAt,
-                      Date updatedAt,
+                      Instant createdAt,
+                      Instant updatedAt,
                       UUID uuid,
                       long restaurantId,
                       String name,
@@ -64,19 +64,19 @@ public class DiningArea {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 

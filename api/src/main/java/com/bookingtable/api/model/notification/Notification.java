@@ -12,7 +12,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -26,7 +26,7 @@ public class Notification {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Generated
     @Column(updatable = false)
     private UUID uuid;
@@ -39,15 +39,15 @@ public class Notification {
     private NotificationStatus status;
     @JdbcTypeCode(SqlTypes.SMALLINT)
     private int attempts;
-    private Date nextAttemptAt;
+    private Instant nextAttemptAt;
     private String lastError;
-    private Date sentAt;
+    private Instant sentAt;
 
     protected Notification() {
     }
 
     public Notification(long id,
-                        Date createdAt,
+                        Instant createdAt,
                         UUID uuid,
                         UUID sourceEventId,
                         Long bookingId,
@@ -55,9 +55,9 @@ public class Notification {
                         String recipient,
                         NotificationStatus status,
                         int attempts,
-                        Date nextAttemptAt,
+                        Instant nextAttemptAt,
                         String lastError,
-                        Date sentAt) {
+                        Instant sentAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.uuid = uuid;
@@ -80,11 +80,11 @@ public class Notification {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -144,11 +144,11 @@ public class Notification {
         this.attempts = attempts;
     }
 
-    public Date getNextAttemptAt() {
+    public Instant getNextAttemptAt() {
         return nextAttemptAt;
     }
 
-    public void setNextAttemptAt(Date nextAttemptAt) {
+    public void setNextAttemptAt(Instant nextAttemptAt) {
         this.nextAttemptAt = nextAttemptAt;
     }
 
@@ -160,11 +160,11 @@ public class Notification {
         this.lastError = lastError;
     }
 
-    public Date getSentAt() {
+    public Instant getSentAt() {
         return sentAt;
     }
 
-    public void setSentAt(Date sentAt) {
+    public void setSentAt(Instant sentAt) {
         this.sentAt = sentAt;
     }
 }

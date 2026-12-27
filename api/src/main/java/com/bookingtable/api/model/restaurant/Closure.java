@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -22,13 +22,13 @@ public class Closure {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Generated
     @Column(updatable = false)
     private UUID uuid;
     private long restaurantId;
-    private Date startsAt;
-    private Date endsAt;
+    private Instant startsAt;
+    private Instant endsAt;
     private String reason;
     private long createdByUserId;
 
@@ -36,11 +36,11 @@ public class Closure {
     }
 
     public Closure(long id,
-                   Date createdAt,
+                   Instant createdAt,
                    UUID uuid,
                    long restaurantId,
-                   Date startsAt,
-                   Date endsAt,
+                   Instant startsAt,
+                   Instant endsAt,
                    String reason,
                    long createdByUserId) {
         this.id = id;
@@ -61,11 +61,11 @@ public class Closure {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -85,19 +85,19 @@ public class Closure {
         this.restaurantId = restaurantId;
     }
 
-    public Date getStartsAt() {
+    public Instant getStartsAt() {
         return startsAt;
     }
 
-    public void setStartsAt(Date startsAt) {
+    public void setStartsAt(Instant startsAt) {
         this.startsAt = startsAt;
     }
 
-    public Date getEndsAt() {
+    public Instant getEndsAt() {
         return endsAt;
     }
 
-    public void setEndsAt(Date endsAt) {
+    public void setEndsAt(Instant endsAt) {
         this.endsAt = endsAt;
     }
 

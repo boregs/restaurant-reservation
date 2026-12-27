@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * The hashed token behind the management link that lets a customer manage a booking without logging in.
@@ -21,21 +21,21 @@ public class BookingAccessToken {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     private long bookingId;
     private byte[] tokenHash;
-    private Date expiresAt;
-    private Date revokedAt;
+    private Instant expiresAt;
+    private Instant revokedAt;
 
     protected BookingAccessToken() {
     }
 
     public BookingAccessToken(long id,
-                              Date createdAt,
+                              Instant createdAt,
                               long bookingId,
                               byte[] tokenHash,
-                              Date expiresAt,
-                              Date revokedAt) {
+                              Instant expiresAt,
+                              Instant revokedAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.bookingId = bookingId;
@@ -52,11 +52,11 @@ public class BookingAccessToken {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -76,19 +76,19 @@ public class BookingAccessToken {
         this.tokenHash = tokenHash;
     }
 
-    public Date getExpiresAt() {
+    public Instant getExpiresAt() {
         return expiresAt;
     }
 
-    public void setExpiresAt(Date expiresAt) {
+    public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
     }
 
-    public Date getRevokedAt() {
+    public Instant getRevokedAt() {
         return revokedAt;
     }
 
-    public void setRevokedAt(Date revokedAt) {
+    public void setRevokedAt(Instant revokedAt) {
         this.revokedAt = revokedAt;
     }
 }

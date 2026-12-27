@@ -14,7 +14,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * An immutable entry in a booking's history: what changed, who changed it and why.
@@ -27,7 +27,7 @@ public class BookingEvent {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     private long bookingId;
     private String eventType;
     @Enumerated(EnumType.STRING)
@@ -45,7 +45,7 @@ public class BookingEvent {
     }
 
     public BookingEvent(long id,
-                        Date createdAt,
+                        Instant createdAt,
                         long bookingId,
                         String eventType,
                         BookingStatus fromStatus,
@@ -74,11 +74,11 @@ public class BookingEvent {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 

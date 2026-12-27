@@ -8,7 +8,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -29,8 +29,8 @@ public class OutboxEvent {
     private String payload;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
-    private Date publishedAt;
+    private Instant createdAt;
+    private Instant publishedAt;
 
     protected OutboxEvent() {
     }
@@ -41,8 +41,8 @@ public class OutboxEvent {
                        String messageKey,
                        String eventType,
                        String payload,
-                       Date createdAt,
-                       Date publishedAt) {
+                       Instant createdAt,
+                       Instant publishedAt) {
         this.id = id;
         this.sequence = sequence;
         this.topic = topic;
@@ -101,19 +101,19 @@ public class OutboxEvent {
         this.payload = payload;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Date getPublishedAt() {
+    public Instant getPublishedAt() {
         return publishedAt;
     }
 
-    public void setPublishedAt(Date publishedAt) {
+    public void setPublishedAt(Instant publishedAt) {
         this.publishedAt = publishedAt;
     }
 }

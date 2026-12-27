@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * A staff user's role in a restaurant. A user may belong to several restaurants.
@@ -27,7 +27,7 @@ public class RestaurantMembership {
     private MembershipRole role;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
 
     public record Key(long userId, long restaurantId) implements Serializable {
     }
@@ -38,7 +38,7 @@ public class RestaurantMembership {
     public RestaurantMembership(long userId,
                                 long restaurantId,
                                 MembershipRole role,
-                                Date createdAt) {
+                                Instant createdAt) {
         this.userId = userId;
         this.restaurantId = restaurantId;
         this.role = role;
@@ -69,11 +69,11 @@ public class RestaurantMembership {
         this.role = role;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 }

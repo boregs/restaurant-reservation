@@ -10,7 +10,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -31,7 +31,7 @@ public class IdempotencyKey {
     private String responseBody;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
 
     public record Key(UUID key, String endpoint) implements Serializable {
     }
@@ -44,7 +44,7 @@ public class IdempotencyKey {
                           byte[] requestHash,
                           int responseStatus,
                           String responseBody,
-                          Date createdAt) {
+                          Instant createdAt) {
         this.key = key;
         this.endpoint = endpoint;
         this.requestHash = requestHash;
@@ -93,11 +93,11 @@ public class IdempotencyKey {
         this.responseBody = responseBody;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 }

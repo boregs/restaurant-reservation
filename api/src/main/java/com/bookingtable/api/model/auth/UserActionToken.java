@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * A hashed, single-use token for a staff invitation or password reset.
@@ -23,24 +23,24 @@ public class UserActionToken {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     private long userId;
     @Enumerated(EnumType.STRING)
     private UserActionTokenPurpose purpose;
     private byte[] tokenHash;
-    private Date expiresAt;
-    private Date consumedAt;
+    private Instant expiresAt;
+    private Instant consumedAt;
 
     protected UserActionToken() {
     }
 
     public UserActionToken(long id,
-                           Date createdAt,
+                           Instant createdAt,
                            long userId,
                            UserActionTokenPurpose purpose,
                            byte[] tokenHash,
-                           Date expiresAt,
-                           Date consumedAt) {
+                           Instant expiresAt,
+                           Instant consumedAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.userId = userId;
@@ -58,11 +58,11 @@ public class UserActionToken {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -90,19 +90,19 @@ public class UserActionToken {
         this.tokenHash = tokenHash;
     }
 
-    public Date getExpiresAt() {
+    public Instant getExpiresAt() {
         return expiresAt;
     }
 
-    public void setExpiresAt(Date expiresAt) {
+    public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
     }
 
-    public Date getConsumedAt() {
+    public Instant getConsumedAt() {
         return consumedAt;
     }
 
-    public void setConsumedAt(Date consumedAt) {
+    public void setConsumedAt(Instant consumedAt) {
         this.consumedAt = consumedAt;
     }
 }

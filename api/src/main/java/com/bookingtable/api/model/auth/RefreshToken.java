@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.Generated;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.UUID;
 
 /**
@@ -22,24 +22,24 @@ public class RefreshToken {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     private long userId;
     private byte[] tokenHash;
     private UUID familyId;
-    private Date expiresAt;
-    private Date revokedAt;
+    private Instant expiresAt;
+    private Instant revokedAt;
     private Long replacedById;
 
     protected RefreshToken() {
     }
 
     public RefreshToken(long id,
-                        Date createdAt,
+                        Instant createdAt,
                         long userId,
                         byte[] tokenHash,
                         UUID familyId,
-                        Date expiresAt,
-                        Date revokedAt,
+                        Instant expiresAt,
+                        Instant revokedAt,
                         Long replacedById) {
         this.id = id;
         this.createdAt = createdAt;
@@ -59,11 +59,11 @@ public class RefreshToken {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -91,19 +91,19 @@ public class RefreshToken {
         this.familyId = familyId;
     }
 
-    public Date getExpiresAt() {
+    public Instant getExpiresAt() {
         return expiresAt;
     }
 
-    public void setExpiresAt(Date expiresAt) {
+    public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
     }
 
-    public Date getRevokedAt() {
+    public Instant getRevokedAt() {
         return revokedAt;
     }
 
-    public void setRevokedAt(Date revokedAt) {
+    public void setRevokedAt(Instant revokedAt) {
         this.revokedAt = revokedAt;
     }
 

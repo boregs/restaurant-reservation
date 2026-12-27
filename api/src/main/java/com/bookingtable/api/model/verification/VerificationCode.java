@@ -12,7 +12,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * A hashed one-time code sent by email to prove that a customer controls the address.
@@ -25,30 +25,30 @@ public class VerificationCode {
     private long id;
     @Generated
     @Column(updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
     @Enumerated(EnumType.STRING)
     private VerificationPurpose purpose;
     @Column(columnDefinition = "citext")
     private String email;
     private Long bookingId;
     private byte[] codeHash;
-    private Date expiresAt;
+    private Instant expiresAt;
     @JdbcTypeCode(SqlTypes.SMALLINT)
     private int attempts;
-    private Date consumedAt;
+    private Instant consumedAt;
 
     protected VerificationCode() {
     }
 
     public VerificationCode(long id,
-                            Date createdAt,
+                            Instant createdAt,
                             VerificationPurpose purpose,
                             String email,
                             Long bookingId,
                             byte[] codeHash,
-                            Date expiresAt,
+                            Instant expiresAt,
                             int attempts,
-                            Date consumedAt) {
+                            Instant consumedAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.purpose = purpose;
@@ -68,11 +68,11 @@ public class VerificationCode {
         this.id = id;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
@@ -108,11 +108,11 @@ public class VerificationCode {
         this.codeHash = codeHash;
     }
 
-    public Date getExpiresAt() {
+    public Instant getExpiresAt() {
         return expiresAt;
     }
 
-    public void setExpiresAt(Date expiresAt) {
+    public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
     }
 
@@ -124,11 +124,11 @@ public class VerificationCode {
         this.attempts = attempts;
     }
 
-    public Date getConsumedAt() {
+    public Instant getConsumedAt() {
         return consumedAt;
     }
 
-    public void setConsumedAt(Date consumedAt) {
+    public void setConsumedAt(Instant consumedAt) {
         this.consumedAt = consumedAt;
     }
 }
