@@ -1,0 +1,119 @@
+package com.bookingtable.api.model.restaurant;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.Generated;
+
+import java.util.Date;
+import java.util.UUID;
+
+/**
+ * A period in which a restaurant takes no bookings, such as a holiday.
+ */
+@Entity
+@Table(name = "closures")
+public class Closure {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+    @Generated
+    @Column(updatable = false)
+    private Date createdAt;
+    @Generated
+    @Column(updatable = false)
+    private UUID uuid;
+    private long restaurantId;
+    private Date startsAt;
+    private Date endsAt;
+    private String reason;
+    private long createdByUserId;
+
+    protected Closure() {
+    }
+
+    public Closure(long id,
+                   Date createdAt,
+                   UUID uuid,
+                   long restaurantId,
+                   Date startsAt,
+                   Date endsAt,
+                   String reason,
+                   long createdByUserId) {
+        this.id = id;
+        this.createdAt = createdAt;
+        this.uuid = uuid;
+        this.restaurantId = restaurantId;
+        this.startsAt = startsAt;
+        this.endsAt = endsAt;
+        this.reason = reason;
+        this.createdByUserId = createdByUserId;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(UUID uuid) {
+        this.uuid = uuid;
+    }
+
+    public long getRestaurantId() {
+        return restaurantId;
+    }
+
+    public void setRestaurantId(long restaurantId) {
+        this.restaurantId = restaurantId;
+    }
+
+    public Date getStartsAt() {
+        return startsAt;
+    }
+
+    public void setStartsAt(Date startsAt) {
+        this.startsAt = startsAt;
+    }
+
+    public Date getEndsAt() {
+        return endsAt;
+    }
+
+    public void setEndsAt(Date endsAt) {
+        this.endsAt = endsAt;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+
+    public long getCreatedByUserId() {
+        return createdByUserId;
+    }
+
+    public void setCreatedByUserId(long createdByUserId) {
+        this.createdByUserId = createdByUserId;
+    }
+}
