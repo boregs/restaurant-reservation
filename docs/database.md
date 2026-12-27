@@ -2,7 +2,7 @@
 
 Target PostgreSQL schema for the platform. It implements the rules in [business-rules.md](business-rules.md); rule IDs are cited where the schema enforces them.
 
-> **Status:** In progress. A first draft of this schema is in [`database/2026/24-12/schema-first-draft.sql`](../database/2026/24-12/schema-first-draft.sql). There are no Flyway migrations or JPA entities yet. See [Current state vs. target](#current-state-vs-target).
+> **Status:** In progress. A first draft of this schema is in [`database/2026/24-12/schema-first-draft.sql`](../database/2026/24-12/schema-first-draft.sql). The JPA entities follow this schema, but there are no Flyway migrations yet. See [Current state vs. target](#current-state-vs-target).
 
 ## Contents
 
@@ -460,6 +460,6 @@ Beyond those created by primary keys and unique constraints:
 | Current | Target |
 |---|---|
 | The schema exists only as a draft script that nothing runs | Versioned `V<n>__*.sql` files in `api/src/main/resources/db/migration` |
-| No JPA entities | Entities that match the migrations |
+| JPA entities match the draft script, except `Restaurant.cnpj`, which has no column yet | Entities that match the migrations |
 | `spring.jpa.hibernate.ddl-auto` not set | `validate` |
 | `postgres:latest` in `compose.yaml` and in the tests | Pinned version, 16 or later |

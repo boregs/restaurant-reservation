@@ -102,7 +102,7 @@ Run the tests. They start their own PostgreSQL and Kafka containers with Testcon
 ./gradlew test
 ```
 
-> **Note:** the application is only a skeleton so far: it has no endpoints, entities or Flyway migrations, so the database starts empty. See [database.md → Current state vs. target](docs/database.md#current-state-vs-target).
+> **Note:** the application is only a skeleton so far: it has no endpoints or Flyway migrations, so the database starts empty. See [database.md → Current state vs. target](docs/database.md#current-state-vs-target).
 
 ## Documentation
 
