@@ -1,9 +1,15 @@
 package com.bookingtable.api.service.customer;
 
-import com.bookingtable.api.dto.customer.CustomerRequest;
+import com.bookingtable.api.dto.customer.CustomerCreateRequest;
+import com.bookingtable.api.dto.customer.CustomerGetRequest;
+import com.bookingtable.api.dto.customer.CustomerGetResponse;
+import com.bookingtable.api.exception.MissingObjectIdentifier;
 import com.bookingtable.api.interfaces.customer.ICustomerRepository;
 import com.bookingtable.api.model.customer.Customer;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Service
 public class CustomerService {
@@ -43,5 +49,10 @@ public class CustomerService {
         } catch(Exception e){
             return false;
         }
+    }
+
+    public CustomerGetResponse getUser(String uuid){
+        UUID parsedUuid = UUID.fromString(uuid);
+        return customerRepository.findByUuid(parsedUuid);
     }
 }
