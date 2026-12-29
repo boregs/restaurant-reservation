@@ -23,7 +23,7 @@ public class CustomerController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Void> createNewUser(@Valid @RequestBody CustomerRequest request){
+    public ResponseEntity<Void> createNewUser(@Valid @RequestBody CustomerCreateRequest request){
         try {
             customerService.RegisterCustomer(request);
             return ResponseEntity.status(HttpStatus.CREATED).build();

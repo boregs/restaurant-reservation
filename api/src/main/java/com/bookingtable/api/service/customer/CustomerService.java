@@ -16,7 +16,7 @@ public class CustomerService {
     // probably there is a better way to do it, along with returning a custom exception message.
     // there is, we can add restraints directly to the DTO, with a couple of annotations on the controller, Spring returns 400 before even "hitting" the API
     // will add it later
-    public boolean RegisterCustomer(CustomerRequest request){
+    public boolean RegisterCustomer(CustomerCreateRequest request){
         if (request.email() == null || request.firstName() == null || request.lastName() == null){
             return false;
         }
