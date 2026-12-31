@@ -7,6 +7,7 @@ import com.bookingtable.api.dto.customer.CustomerUpdateRequest;
 import com.bookingtable.api.exception.EmailAlreadyUsedException;
 import com.bookingtable.api.exception.FailedUpdateException;
 import com.bookingtable.api.exception.MissingObjectIdentifierException;
+import com.bookingtable.api.exception.NotFoundException;
 import com.bookingtable.api.service.customer.CustomerService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -57,6 +58,16 @@ public class CustomerController {
             return ResponseEntity.status(HttpStatus.OK).build();
         } catch(FailedUpdateException ex) {
             return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    @DeleteMapping("/me")
+    public ResponseEntity<Void> deleteUser(@AuthenticationPrincipal Jwt jwtToken){
+        try{
+            customerService.deleteUser(jwtToken.getSubject());
+            return ResponseEntity.noContent().build();
+        } catch(NotFoundException ex){
+            throw new NotFoundException("Customer not found");
         }
     }
 }
