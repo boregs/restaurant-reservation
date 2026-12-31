@@ -10,6 +10,7 @@ import com.bookingtable.api.interfaces.customer.ICustomerRepository;
 import com.bookingtable.api.model.customer.Customer;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -63,6 +64,7 @@ public class CustomerService {
         }
     }
 
+    @Transactional
     public void updateUser(CustomerUpdateRequest request){
         try{
             Customer customer = customerRepository.findByUuid(request.uuid());
@@ -88,5 +90,13 @@ public class CustomerService {
         } catch (DataIntegrityViolationException ex) {
             throw new FailedUpdateException(ex.toString());
         }
+    }
+
+    @Transactional
+    public void deleteUser(String uuid){
+        UUID parsedUuid = UUID.fromString(uuid);
+
+        if (customerRepository.deleteByUuid(parsedUuid) == 0)
+            throw new NotFoundException("Customer not found");
     }
 }

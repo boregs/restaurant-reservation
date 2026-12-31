@@ -10,4 +10,6 @@ import java.util.UUID;
 
 public interface ICustomerRepository extends JpaRepository<Customer, Long> {
     Customer findByUuid(UUID uuid);
+
+    long deleteByUuid(UUID uuid);
 }
