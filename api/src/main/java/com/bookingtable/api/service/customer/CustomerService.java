@@ -65,9 +65,9 @@ public class CustomerService {
     }
 
     @Transactional
-    public void updateUser(CustomerUpdateRequest request){
+    public void updateUser(String uuid, CustomerUpdateRequest request){
         try{
-            Customer customer = customerRepository.findByUuid(request.uuid());
+            Customer customer = customerRepository.findByUuid(UUID.fromString(uuid));
 
             if (customer == null)
                 throw new NotFoundException("Customer not found");

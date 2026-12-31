@@ -54,7 +54,7 @@ public class CustomerController {
     @PutMapping("/me")
     public ResponseEntity<CustomerUpdateRequest> updateUser(@AuthenticationPrincipal Jwt jwtToken, @Valid @RequestBody CustomerUpdateRequest request){
         try{
-            customerService.updateUser(request);
+            customerService.updateUser(jwtToken.getSubject(), request);
             return ResponseEntity.status(HttpStatus.OK).build();
         } catch(FailedUpdateException ex) {
             return ResponseEntity.internalServerError().build();
