@@ -3,6 +3,10 @@ package com.bookingtable.api.controller.customer;
 import com.bookingtable.api.dto.customer.CustomerCreateRequest;
 import com.bookingtable.api.dto.customer.CustomerGetRequest;
 import com.bookingtable.api.dto.customer.CustomerGetResponse;
+import com.bookingtable.api.dto.customer.CustomerUpdateRequest;
+import com.bookingtable.api.exception.EmailAlreadyUsedException;
+import com.bookingtable.api.exception.FailedUpdateException;
+import com.bookingtable.api.exception.MissingObjectIdentifierException;
 import com.bookingtable.api.service.customer.CustomerService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -25,7 +29,6 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    // TODO: figure out how to return the customer entity
     @GetMapping("/me")
     public ResponseEntity<CustomerGetResponse> returnMyUser(@AuthenticationPrincipal Jwt jwtToken){
         CustomerGetResponse response = customerService.getUser(jwtToken.getSubject());
@@ -36,13 +39,16 @@ public class CustomerController {
     @PostMapping("/register")
     public ResponseEntity<Void> createNewUser(@Valid @RequestBody CustomerCreateRequest request){
         try {
-            if (!customerService.RegisterCustomer(request))
-                return ResponseEntity.badRequest().build();
+            customerService.registerNewUser(request);
 
             return ResponseEntity.status(HttpStatus.CREATED).build();
-        } catch (Exception e){
-            log.error("Failed to register customer", e);
+        } catch(EmailAlreadyUsedException ex){
             return ResponseEntity.badRequest().build();
         }
+        catch (Exception e){
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
     }
 }
