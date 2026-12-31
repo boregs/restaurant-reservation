@@ -9,7 +9,7 @@ import java.util.UUID;
 
 // TODO: check if returning emailIsVerified and date of creation are suitable for the DTO
 public record CustomerGetResponse(
-        String uuid,
+        UUID uuid,
         @NotBlank @NotNull @Size(max = 100) String firstName,
         @NotBlank @Size(max = 100) String lastName,
         @NotBlank @NotNull @Size @Email String email,
