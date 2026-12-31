@@ -9,5 +9,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ICustomerRepository extends JpaRepository<Customer, Long> {
-    CustomerGetResponse findByUuid(UUID uuid);
+    Customer findByUuid(UUID uuid);
 }
