@@ -5,14 +5,15 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.time.Instant;
 import java.util.UUID;
 
-// TODO: check if returning emailIsVerified and date of creation are suitable for the DTO
-public record CustomerGetResponse(
+public record CustomerGetResponse (
         UUID uuid,
-        @NotBlank @NotNull @Size(max = 100) String firstName,
-        @NotBlank @Size(max = 100) String lastName,
-        @NotBlank @NotNull @Size @Email String email,
-        @NotBlank @Size(max = 20) String phone
+        @NotNull @Size(max = 100) String firstName,
+        @Size(max = 100) String lastName,
+        @NotNull @Size @Email String email,
+        @Size(max = 20) String phone,
+        Instant createdAt
 ) {
 }
