@@ -25,18 +25,20 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    // TODO: figure out how to return the customer entity and validate the recieved UUID
+    // TODO: figure out how to return the customer entity
     @GetMapping("/me")
-    public ResponseEntity<Void> returnMyUser(@AuthenticationPrincipal Jwt jwtToken){
+    public ResponseEntity<CustomerGetResponse> returnMyUser(@AuthenticationPrincipal Jwt jwtToken){
         CustomerGetResponse response = customerService.getUser(jwtToken.getSubject());
 
-        return ResponseEntity.status(HttpStatus.OK).build();
+        return response == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(response);
     }
 
     @PostMapping("/register")
     public ResponseEntity<Void> createNewUser(@Valid @RequestBody CustomerCreateRequest request){
         try {
-            customerService.RegisterCustomer(request);
+            if (!customerService.RegisterCustomer(request))
+                return ResponseEntity.badRequest().build();
+
             return ResponseEntity.status(HttpStatus.CREATED).build();
         } catch (Exception e){
             log.error("Failed to register customer", e);
