@@ -32,7 +32,7 @@ class SecurityConfigTests {
 
     @Test
     void registerIsPublic() throws Exception {
-        when(customerService.RegisterCustomer(any())).thenReturn(true);
+        when(customerService.registerNewUser(any())).thenReturn(true);
 
         mockMvc.perform(post("/api/v1/customer/register")
                         .contentType(MediaType.APPLICATION_JSON)
